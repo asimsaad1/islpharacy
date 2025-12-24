@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISL Pharmacy College - Bandlaguda, India</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  background: linear-gradient(135deg, #1e5631 0%, #2d7a3e 100%);
+  height: auto;
+  min-height: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 10px 24px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.top-bar .left {
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.top-bar .left span {
+  font-weight: normal;
+  margin-right: 8px;
+  opacity: 0.9;
+}
+
+.top-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.top-bar nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  transition: opacity 0.3s;
+  padding: 5px;
+}
+
+.top-bar nav a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* ===== HEADER ===== */
+.main-header {
+  background: #ffffff;
+  border-bottom: 4px solid #2d7a3e;
+  padding: 15px 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-grow: 1;
+}
+
+
+
+.college-info h1 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e5631;
+  margin-bottom: 2px;
+}
+
+.college-info p {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+
+.menu {
+  flex-grow: 1;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 15px;
+}
+
+.menu ul li {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  color: #333;
+  transition: color 0.3s;
+}
+
+.menu ul li:hover {
+  color: #1e5631;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: #1e5631;
+  cursor: pointer;
+}
+
+
+/* ===== SLIDER ===== */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 350px; /* Adjusted for mobile */
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e5631 0%, #2d7a3e 100%);
+}
+
+.slides {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0;
+  transition:opacity 0.6s ease, transform 0.6s ease;
+  background:#f1f3f5;
+}
+
+.slides img.active{
+  opacity:1;
+}
+
+/* Buttons */
+.slider button{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.4);
+  color:#fff;
+  border:none;
+  padding:10px;
+  font-size:18px;
+  cursor:pointer;
+  z-index: 10;
+}
+.slider .prev{left:10px;}
+.slider .next{right:10px;}
+
+
+/* ===== RESPONSIVE STYLES ===== */
+@media (min-width: 768px) {
+    .college-info h1 {
+        font-size: 28px;
+    }
+
+    .menu ul {
+        justify-content: flex-end;
+        gap: 28px;
+        padding-top: 0;
+    }
+
+    .slider {
+        height: 500px;
+    }
+}
+
+
+@media (max-width: 992px) {
+  .header-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .logo-section {
+    justify-content: center;
+    text-align: center;
+  }
+  
+  .menu {
+      width: 100%;
+      margin-left: 0;
+  }
+  
+  .menu ul {
+    justify-content: center;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .top-bar nav {
+    display: none; /* Hide top nav on small screens */
+  }
+
+  .menu-toggle {
+      display: block;
+      position: absolute;
+      top: 28px;
+      right: 20px;
+  }
+
+  .menu {
+      width: 100%;
+      margin-left: 0;
+  }
+
+  .menu ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #f9f9f9;
+    position: absolute;
+    top: 90px;
+    left: 0;
+    z-index: 100;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .menu ul.active {
+    display: flex;
+  }
+
+  .menu ul li {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .menu ul li::after {
+      content: "";
+  }
+  
+  .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .college-info h1 {
+    font-size: 20px;
+  }
+  
+  .college-info p {
+      font-size: 11px;
+  }
+
+  .logo-circle {
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="left"><span>Code:</span>ISLPC</div>
+  <nav>
+    <a href="#">Examination</a>
+    <a href="#">Student Corner</a>
+    <a href="#">Online Grievance</a>
+    <a href="#">R&amp;D</a>
+    <a href="#">IQAC</a>
+    <a href="#">Alumni</a>
+    <a href="#">NIRF</a>
+    <a href="#">Blog</a>
+    <a href="#">Careers</a>
+    <a href="#">Contact Us</a>
+  </nav>
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="header-container">
+        <div class="logo-section">
+           
+            <div class="college-info">
+                <h1>ISL PHARMACY COLLEGE</h1>
+                <p>Approved by PCI & AICTE, Affiliated to Osmania University</p>
+            </div>
+        </div>
+        <button class="menu-toggle">&#9776;</button>
+        <nav class="menu">
+            <ul>
+                <li>ABOUT US</li>
+                <li>ACADEMICS</li>
+                <li>FACILITIES</li>
+                <li>DEPARTMENTS</li>
+                <li>PLACEMENTS</li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+
+<!-- SLIDER -->
+<div class="slider">
+  <div class="slides">
+    <img src="Isl-cover-banner.jpg" class="active">
+    <img src="1558583255-banner.jpg">
+    <img src="2023Top.jpeg">
+    <img src="IMG-20240727-WA0002.jpg">
+    <img src="Recognition25.jpg">
+    <img src="IMG-20240709-WA0009.jpg">
+  </div>
+
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</div>
+
+<script>
+/* HEADER ANIMATION & MENU TOGGLE */
+window.addEventListener("DOMContentLoaded",()=>{
+  const menuToggle = document.querySelector(".menu-toggle");
+  const menuUl = document.querySelector(".menu ul");
+
+  menuToggle.addEventListener("click", () => {
+      menuUl.classList.toggle("active");
+  });
+});
+
+/* SLIDER */
+const slides=document.querySelectorAll(".slides img");
+const prev=document.querySelector(".prev");
+const next=document.querySelector(".next");
+let index=0;
+
+function showSlide(i){
+  slides.forEach(s=>s.classList.remove("active"));
+  slides[i].classList.add("active");
+}
+next.onclick=()=>{
+  index=(index+1)%slides.length;
+  showSlide(index);
+};
+prev.onclick=()=>{
+  index=(index-1+slides.length)%slides.length;
+  showSlide(index);
+};
+setInterval(()=>next.click(),5000);
+</script>
+
+</body>
+</html>
